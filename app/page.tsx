@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import { Noto_Sans_KR } from 'next/font/google';
-import { Phone, MapPin, Clock, ShieldCheck, ChevronRight, X, MessageSquare, Wrench, ShoppingCart, Tractor, Truck } from 'lucide-react';
 import { supabase } from './supabase';
 
 const notoSansKr = Noto_Sans_KR({
@@ -70,7 +69,7 @@ export default function TractorsHome() {
   };
 
   return (
-    <div className={`${notoSansKr.className} min-h-screen bg-[#f8fafc] text-[#102a43] antialiased selection:bg-[#c86b2e]/20`}>
+    <div className={`${notoSansKr.className} min-h-screen bg-gradient-to-b from-[#f8fafc] via-[#f3f6f9] to-[#eef2f6] text-[#102a43] antialiased selection:bg-[#c86b2e]/20`}>
       {/* 네비게이션 */}
       <nav className="border-b border-[#243b53]/15 bg-white/95 backdrop-blur-xl sticky top-0 z-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 h-18 sm:h-20 flex items-center justify-between">
@@ -78,7 +77,7 @@ export default function TractorsHome() {
             <img
               src="/logo.png"
               alt="트랙터스 로고"
-              className="h-12 w-12 aspect-square object-cover rounded-full border border-[#627d98]/60 shadow-lg shadow-[#102a43]/20"
+              className="h-10 w-10 rounded-xl object-cover drop-shadow-md"
             />
             <span className="text-lg sm:text-xl font-bold text-[#102a43]">트랙터스</span>
           </div>
@@ -109,28 +108,28 @@ export default function TractorsHome() {
         </div>
         <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 sm:gap-12 items-center">
           <div>
-            <div className="inline-flex items-center gap-2 bg-[#bcccdc]/20 border border-[#627d98]/30 px-3 py-1.5 rounded-md text-[#243b53] text-xs sm:text-sm font-semibold mb-5">
-              <ShieldCheck size={14} /> 대한민국 No.1 농기계 파트너
+            <div className="inline-flex items-center gap-2 bg-[#102a43]/8 border border-[#243b53]/25 px-3 py-1.5 rounded-md text-[#243b53] text-xs sm:text-sm font-semibold mb-5">
+              <span className="h-2 w-2 rounded-full bg-[#c86b2e]" /> 대한민국 No.1 농기계 파트너
             </div>
             <div className="flex flex-wrap gap-4">
               <button
                 onClick={() => setIsModalOpen(true)}
                 className="bg-gradient-to-b from-[#de911d] via-[#c86b2e] to-[#9a4f1f] border border-[#243b53]/20 text-white px-6 sm:px-7 py-3.5 rounded-md text-base sm:text-lg font-bold flex items-center gap-2 hover:-translate-y-0.5 hover:shadow-[0_20px_36px_-18px_rgba(16,42,67,0.58),0_10px_18px_-8px_rgba(20,27,45,0.42),inset_0_1px_0_rgba(255,255,255,0.3),inset_0_-2px_6px_rgba(79,33,10,0.36)] active:translate-y-0.5 transition-all duration-300 shadow-[0_14px_26px_-16px_rgba(16,42,67,0.45),0_6px_12px_-5px_rgba(20,27,45,0.35),inset_0_1px_0_rgba(255,255,255,0.24),inset_0_-2px_5px_rgba(79,33,10,0.3)]"
               >
-                지금 예약하기 <ChevronRight size={20} />
+                지금 예약하기
               </button>
               <a
                 href="tel:010-0000-0000"
                 className="bg-white border border-[#243b53]/25 text-[#102a43] px-6 sm:px-7 py-3.5 rounded-md text-base sm:text-lg font-bold flex items-center gap-2 hover:bg-slate-100 hover:-translate-y-0.5 transition-all duration-300 shadow-[0_10px_22px_-16px_rgba(16,42,67,0.38),0_6px_10px_-8px_rgba(20,27,45,0.24)] hover:shadow-[0_16px_28px_-16px_rgba(16,42,67,0.45),0_8px_12px_-8px_rgba(20,27,45,0.28)]"
               >
-                <Phone size={20} className="text-[#c86b2e]" /> 상담 전화하기
+                상담 전화하기
               </a>
             </div>
           </div>
           <div className="relative group">
              <div className="absolute -inset-1 bg-gradient-to-r from-[#102a43] to-[#243b53] rounded-lg blur opacity-20 group-hover:opacity-35 transition duration-1000"></div>
-             <div className="relative rounded-lg overflow-hidden border border-[#243b53]/20 shadow-[0_26px_45px_-30px_rgba(16,42,67,0.6),0_12px_22px_-14px_rgba(16,42,67,0.42)]">
-               <img src="https://images.unsplash.com/photo-1593182440296-8b2c3e2a2953?q=80&w=2069" className="w-full h-full min-h-[440px] object-cover" alt="트랙터 현장 작업" />
+             <div className="relative rounded-xl overflow-hidden border border-[#243b53]/20 shadow-[0_26px_45px_-30px_rgba(16,42,67,0.6),0_12px_22px_-14px_rgba(16,42,67,0.42)]">
+               <img src="/hero.jpg" className="w-full h-full min-h-[440px] object-cover rounded-xl drop-shadow-md" alt="현대적이고 거대한 트랙터 엔진 정밀 수리 일러스트" />
                <div className="absolute inset-0 bg-gradient-to-t from-[#102a43]/75 via-[#243b53]/25 to-transparent" />
                <p className="absolute bottom-6 left-6 sm:bottom-8 sm:left-8 right-6 sm:right-8 text-xl sm:text-2xl md:text-3xl font-bold tracking-tight text-white">
                  어떤 현장이든 끝까지 책임집니다
@@ -147,51 +146,33 @@ export default function TractorsHome() {
             <h2 className="text-3xl md:text-4xl font-bold mb-3 tracking-tight text-[#102a43]">주요 서비스</h2>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <div className="bg-white p-7 rounded-lg border border-[#243b53]/18 space-y-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#627d98]/60 shadow-[0_12px_24px_-18px_rgba(16,42,67,0.28)] hover:shadow-[0_20px_34px_-20px_rgba(16,42,67,0.35)]">
-              <div className="w-12 h-12 bg-[#bcccdc]/25 rounded-md flex items-center justify-center text-[#243b53]">
-                <Wrench size={24} />
-              </div>
+              <img src="/icon1.png" alt="신뢰 아이콘 일러스트" className="w-14 h-14 rounded-xl drop-shadow-md object-cover" />
               <div>
-                <h3 className="font-bold text-xl mb-2">농기계 수리</h3>
+                <h3 className="font-bold text-xl mb-2 text-[#102a43]">신뢰 정비</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  전문 정비사의 신속하고 정확한 진단 및 수리 서비스
+                  정밀 진단과 투명한 안내로 믿고 맡길 수 있는 프리미엄 정비
                 </p>
               </div>
             </div>
 
             <div className="bg-white p-7 rounded-lg border border-[#243b53]/18 space-y-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#627d98]/60 shadow-[0_12px_24px_-18px_rgba(16,42,67,0.28)] hover:shadow-[0_20px_34px_-20px_rgba(16,42,67,0.35)]">
-              <div className="w-12 h-12 bg-[#bcccdc]/25 rounded-md flex items-center justify-center text-[#243b53]">
-                <ShoppingCart size={24} />
-              </div>
+              <img src="/icon2.png" alt="신속 아이콘 일러스트" className="w-14 h-14 rounded-xl drop-shadow-md object-cover" />
               <div>
-                <h3 className="font-bold text-xl mb-2">부품 판매</h3>
+                <h3 className="font-bold text-xl mb-2 text-[#102a43]">신속 대응</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  정품 부품 및 고품질 호환 부품 전 기종 상시 보유
+                  작업 지연을 줄이는 빠른 입고와 현장 중심의 속도감 있는 서비스
                 </p>
               </div>
             </div>
 
             <div className="bg-white p-7 rounded-lg border border-[#243b53]/18 space-y-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#627d98]/60 shadow-[0_12px_24px_-18px_rgba(16,42,67,0.28)] hover:shadow-[0_20px_34px_-20px_rgba(16,42,67,0.35)]">
-              <div className="w-12 h-12 bg-[#bcccdc]/25 rounded-md flex items-center justify-center text-[#243b53]">
-                <Tractor size={24} />
-              </div>
+              <img src="/icon3.png" alt="정품 부품 아이콘 일러스트" className="w-14 h-14 rounded-xl drop-shadow-md object-cover" />
               <div>
-                <h3 className="font-bold text-xl mb-2">중고농기계 판매</h3>
+                <h3 className="font-bold text-xl mb-2 text-[#102a43]">정품 부품</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
-                  엄격한 검수를 거친 믿을 수 있는 중고 농기계 매물 정보
-                </p>
-              </div>
-            </div>
-
-            <div className="bg-white p-7 rounded-lg border border-[#243b53]/18 space-y-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#627d98]/60 shadow-[0_12px_24px_-18px_rgba(16,42,67,0.28)] hover:shadow-[0_20px_34px_-20px_rgba(16,42,67,0.35)]">
-              <div className="w-12 h-12 bg-[#bcccdc]/25 rounded-md flex items-center justify-center text-[#243b53]">
-                <Truck size={24} />
-              </div>
-              <div>
-                <h3 className="font-bold text-xl mb-2">출장 서비스</h3>
-                <p className="text-slate-600 text-sm leading-relaxed">
-                  밭, 논 어디든 찾아가는 현장 긴급 출동 서비스
+                  인증된 정품 중심 부품 공급으로 내구성과 성능을 안정적으로 유지
                 </p>
               </div>
             </div>
@@ -208,7 +189,7 @@ export default function TractorsHome() {
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <article className="bg-white p-5 rounded-lg border border-[#243b53]/18 space-y-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#627d98]/60 shadow-[0_10px_20px_-16px_rgba(16,42,67,0.28)] hover:shadow-[0_18px_30px_-18px_rgba(16,42,67,0.35)]">
-              <img src="https://images.unsplash.com/photo-1635773054018-22c3884c08bb?q=80&w=400" alt="엔진오일 필터" className="w-full aspect-video object-cover rounded-md" />
+              <img src="/icon1.png" alt="엔진오일 필터 대표 이미지" className="w-full aspect-video object-cover rounded-xl drop-shadow-md" />
               <div>
                 <h3 className="font-bold text-xl mb-2">엔진오일 필터</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">고성능 트랙터 엔진 보호를 위한 필수 소모품</p>
@@ -219,7 +200,7 @@ export default function TractorsHome() {
             </article>
 
             <article className="bg-white p-5 rounded-lg border border-[#243b53]/18 space-y-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#627d98]/60 shadow-[0_10px_20px_-16px_rgba(16,42,67,0.28)] hover:shadow-[0_18px_30px_-18px_rgba(16,42,67,0.35)]">
-              <img src="https://images.unsplash.com/photo-1486006396113-ad7302ff172c?q=80&w=400" alt="에어클리너" className="w-full aspect-video object-cover rounded-md" />
+              <img src="/icon2.png" alt="에어클리너 대표 이미지" className="w-full aspect-video object-cover rounded-xl drop-shadow-md" />
               <div>
                 <h3 className="font-bold text-xl mb-2">에어클리너</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">거친 작업 환경에서도 깨끗한 공기 흡입</p>
@@ -230,7 +211,7 @@ export default function TractorsHome() {
             </article>
 
             <article className="bg-white p-5 rounded-lg border border-[#243b53]/18 space-y-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#627d98]/60 shadow-[0_10px_20px_-16px_rgba(16,42,67,0.28)] hover:shadow-[0_18px_30px_-18px_rgba(16,42,67,0.35)]">
-              <img src="https://images.unsplash.com/photo-1530268578403-df6e89da0d30?q=80&w=400" alt="작업기 회전날" className="w-full aspect-video object-cover rounded-md" />
+              <img src="/icon3.png" alt="작업기 회전날 대표 이미지" className="w-full aspect-video object-cover rounded-xl drop-shadow-md" />
               <div>
                 <h3 className="font-bold text-xl mb-2">작업기 회전날</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">마모가 빠른 로터리 및 예초기용 고강도 날</p>
@@ -241,7 +222,7 @@ export default function TractorsHome() {
             </article>
 
             <article className="bg-white p-5 rounded-lg border border-[#243b53]/18 space-y-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#627d98]/60 shadow-[0_10px_20px_-16px_rgba(16,42,67,0.28)] hover:shadow-[0_18px_30px_-18px_rgba(16,42,67,0.35)]">
-              <img src="https://images.unsplash.com/photo-1597435480000-8302f3709bf3?q=80&w=400" alt="유압유 20L" className="w-full aspect-video object-cover rounded-md" />
+              <img src="/icon1.png" alt="유압유 20L 대표 이미지" className="w-full aspect-video object-cover rounded-xl drop-shadow-md" />
               <div>
                 <h3 className="font-bold text-xl mb-2">유압유 (20L)</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">부드러운 유압 작동을 위한 고품질 오일</p>
@@ -252,7 +233,7 @@ export default function TractorsHome() {
             </article>
 
             <article className="bg-white p-5 rounded-lg border border-[#243b53]/18 space-y-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#627d98]/60 shadow-[0_10px_20px_-16px_rgba(16,42,67,0.28)] hover:shadow-[0_18px_30px_-18px_rgba(16,42,67,0.35)]">
-              <img src="https://images.unsplash.com/photo-1513506494245-10da2499d794?q=80&w=400" alt="LED 작업등" className="w-full aspect-video object-cover rounded-md" />
+              <img src="/icon2.png" alt="LED 작업등 대표 이미지" className="w-full aspect-video object-cover rounded-xl drop-shadow-md" />
               <div>
                 <h3 className="font-bold text-xl mb-2">LED 작업등</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">야간 작업 시 시야 확보를 위한 고휘도 램프</p>
@@ -274,9 +255,7 @@ export default function TractorsHome() {
           
           <div className="grid md:grid-cols-3 gap-8">
             <div className="bg-white p-8 rounded-lg border border-[#243b53]/18 space-y-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#627d98]/60 shadow-[0_12px_24px_-18px_rgba(16,42,67,0.28)] hover:shadow-[0_20px_34px_-20px_rgba(16,42,67,0.35)]">
-              <div className="w-12 h-12 bg-[#bcccdc]/25 rounded-md flex items-center justify-center text-[#243b53]">
-                <MapPin size={24} />
-              </div>
+              <img src="/icon1.png" alt="위치 안내 아이콘" className="w-12 h-12 rounded-xl drop-shadow-md object-cover" />
               <div>
                 <h3 className="font-bold text-xl mb-2">위치 안내</h3>
                 <p className="text-slate-600 text-sm leading-relaxed">
@@ -289,14 +268,12 @@ export default function TractorsHome() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1 text-[#c86b2e] font-bold text-sm hover:text-[#a95520] hover:-translate-y-1 transition-all duration-300"
               >
-                네이버 지도로 보기 <ChevronRight size={16} />
+                네이버 지도로 보기
               </a>
             </div>
 
             <div className="bg-white p-8 rounded-lg border border-[#243b53]/18 space-y-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#627d98]/60 shadow-[0_12px_24px_-18px_rgba(16,42,67,0.28)] hover:shadow-[0_20px_34px_-20px_rgba(16,42,67,0.35)]">
-              <div className="w-12 h-12 bg-[#bcccdc]/25 rounded-md flex items-center justify-center text-[#243b53]">
-                <Clock size={24} />
-              </div>
+              <img src="/icon2.png" alt="영업 시간 아이콘" className="w-12 h-12 rounded-xl drop-shadow-md object-cover" />
               <div>
                 <h3 className="font-bold text-xl mb-2">영업 시간</h3>
                 <p className="text-slate-600 text-sm">평일: 09:00 - 18:00</p>
@@ -306,9 +283,7 @@ export default function TractorsHome() {
             </div>
 
             <div className="bg-white p-8 rounded-lg border border-[#243b53]/18 space-y-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#627d98]/60 shadow-[0_12px_24px_-18px_rgba(16,42,67,0.28)] hover:shadow-[0_20px_34px_-20px_rgba(16,42,67,0.35)]">
-              <div className="w-12 h-12 bg-[#bcccdc]/25 rounded-md flex items-center justify-center text-[#243b53]">
-                <MessageSquare size={24} />
-              </div>
+              <img src="/icon3.png" alt="고객 센터 아이콘" className="w-12 h-12 rounded-xl drop-shadow-md object-cover" />
               <div>
                 <h3 className="font-bold text-xl mb-2">고객 센터</h3>
                 <p className="text-slate-600 text-sm">전화: 010-0000-0000</p>
@@ -339,7 +314,7 @@ export default function TractorsHome() {
       {isModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-[#102a43]/35 backdrop-blur-sm">
           <div className="bg-white border border-[#243b53]/18 w-full max-w-lg rounded-lg p-6 sm:p-8 relative shadow-[0_34px_60px_-34px_rgba(16,42,67,0.6),0_16px_28px_-16px_rgba(16,42,67,0.4)]">
-            <button onClick={resetModalState} className="absolute top-6 right-6 text-slate-400 hover:text-[#102a43] hover:-translate-y-1 transition-all duration-300"><X size={24} /></button>
+            <button onClick={resetModalState} className="absolute top-6 right-6 text-slate-400 hover:text-[#102a43] hover:-translate-y-1 transition-all duration-300 text-2xl leading-none" aria-label="닫기">×</button>
             {!inquiryType ? (
               <div className="space-y-4">
                 <h2 className="text-3xl font-bold mb-2 text-[#102a43]">문의 유형 선택</h2>
